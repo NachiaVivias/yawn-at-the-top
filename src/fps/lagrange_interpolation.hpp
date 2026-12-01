@@ -1,3 +1,4 @@
+/// BEGIN https://github.com/NachiaVivias/yawn-at-the-top/blob/main/src/fps/lagrange_interpolation.hpp
 // multieval が必要
 template <class D>
 V<D> interpolation(V<D> x, V<D> fx) {
@@ -22,3 +23,4 @@ V<D> interpolation(V<D> x, V<D> fx) {
     }
     return V<D>(fp[1].rbegin(), fp[1].rend());
 }
+/// END https://github.com/NachiaVivias/yawn-at-the-top/blob/main/src/fps/lagrange_interpolation.hpp

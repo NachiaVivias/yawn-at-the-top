@@ -1,3 +1,4 @@
+/// BEGIN https://github.com/NachiaVivias/yawn-at-the-top/blob/main/test/library-checker/fps/interpolation.test.cpp
 #define PROBLEM "https://judge.yosupo.jp/problem/polynomial_interpolation"
 
 #define _GLIBCXX_DEBUG
@@ -28,3 +29,4 @@ int main(){
     
     return 0;
 }
+/// END https://github.com/NachiaVivias/yawn-at-the-top/blob/main/test/library-checker/fps/interpolation.test.cpp
