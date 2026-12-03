@@ -1,3 +1,4 @@
+/// BEGIN https://github.com/NachiaVivias/yawn-at-the-top/blob/main/src/string/aho-corasick.hpp
 /// Original: Nachia
 struct ACNode {
   ll len = 0, li = -1;  // suffix link
@@ -26,3 +27,4 @@ pair<V<ACNode>, V<ll>> AhoCorasick(const V<Str>& s){
   }
   return { move(a), move(p) };
 };
+/// END https://github.com/NachiaVivias/yawn-at-the-top/blob/main/src/string/aho-corasick.hpp

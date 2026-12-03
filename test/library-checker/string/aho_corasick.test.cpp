@@ -1,3 +1,4 @@
+/// BEGIN https://github.com/NachiaVivias/yawn-at-the-top/blob/main/test/library-checker/string/aho_corasick.test.cpp
 #define PROBLEM "https://judge.yosupo.jp/problem/aho_corasick"
 
 
@@ -47,3 +48,4 @@ int main() {
     testcase();
     return 0;
 }
+/// END https://github.com/NachiaVivias/yawn-at-the-top/blob/main/test/library-checker/string/aho_corasick.test.cpp
