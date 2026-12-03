@@ -1,66 +1,28 @@
-/// BEGIN https://github.com/NachiaVivias/yawn-at-the-top/blob/main/src/string/aho-corasick.hpp
-/// Original: Gifted Infants(AhoCorasick) https://yosupo.hatenablog.com/entry/2019/07/02/122433
-struct ACTrie {
-  using NP = ACTrie*;
-  V<int> acc;
-  map<int, NP> next;
-  NP fail = 0, dnx = 0;
- private:
-  void add(const string& s, int id, int p = 0) {
-    if (p == int(s.size())) {
-      acc.push_back(id);
-      return;
-    }
-    if (!next[s[p]]) next[s[p]] = new ACTrie();
-    next[s[p]]->add(s, id, p + 1);
-  }
-  template <class OP>
-  NP count(OP op, int p) {
-    if (!fail) return this;
-    for (int id : acc) op(id, p);
-    if (dnx) {
-      dnx->count(op, p);
-    } else {
-      dnx = fail->count(op, p);
-    }
-    return acc.size() ? this : dnx;
-  }
- public:
-  // パターンにマッチするたびにop(string ID,
-  // 発見位置の終端)を呼び出す
-  // 終端が同じで複数マッチする文字列が存在する場合，⻑い順に呼び出される
-  // s = "abaaba", pattern = {"ab", "ba"} なら
-  // op(0, 2), op(1, 3), op(0, 5), op(1, 6)
-  template <class OP>
-  void match(const string& s, OP op, int p = 0) {
-    if (p == int(s.size())) return;
-    if (next[s[p]]) {
-      next[s[p]]->count(op, p + 1);
-      next[s[p]]->match(s, op, p + 1);
-    } else {
-      if (!fail)
-        match(s, op, p + 1);  // root
-      else
-        fail->match(s, op, p);  // other
-    }
-  }
-  static NP make(V<string> v) {
-    NP tr = new ACTrie();
-    for (int i = 0; i < int(v.size()); i++) {
-      tr->add(v[i], i);
-    }
-    V<NP> q = {tr};
-    tr->fail = 0;
-    for(size_t qi = 0; qi < q.size(); qi++){
-      NP ntr = q[qi];
-      for (auto [i, to] : ntr->next) {
-        NP f = ntr->fail;
-        while (f && !f->next.count(i)) f = f->fail;
-        to->fail = f ? f->next[i] : tr;
-        q.push_back(to);
-      }
-    }
-    return tr;
-  }
+/// Original: Nachia
+struct ACNode {
+  ll len = 0, li = -1;  // suffix link
+  map<ll, ll> nx = {}; // 1 文字足したときの最長接尾辞
 };
-/// END https://github.com/NachiaVivias/yawn-at-the-top/blob/main/src/string/aho-corasick.hpp
+template<class Str>
+pair<V<ACNode>, V<ll>> AhoCorasick(const V<Str>& s){
+  V<ACNode> a(1);
+  V<ll> p(s.size()), bfs(s.size());
+  REP(i, s.size()) bfs[i] = i;
+  REP(i, bfs.size()){
+    ll v = bfs[i];
+    if(a[p[v]].len == s[v].size()) continue;
+    ll &q = p[v], c = s[v][a[q].len];
+    if(a[q].nx.insert({c, (ll)a.size()}).second) {
+      a.emplace_back();
+      a.back().len = a[q].len + 1;
+    }
+    q = a[q].nx[c];
+    bfs.push_back(v);
+  }
+  for(auto& q : a) for(auto [c, r] : q.nx){
+    ll f = q.li;
+    while (f >= 0 && !a[f].nx.count(c)) f = a[f].li;
+    a[r].li = f >= 0 ? a[f].nx[c] : 0;
+  }
+  return { move(a), move(p) };
+};
